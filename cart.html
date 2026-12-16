@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Bag — SeptemVer</title>
+  <meta name="description" content="Review the pieces in your SeptemVer bag before checkout.">
+  <meta name="theme-color" content="#100E0B">
+  <link rel="icon" type="image/png" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head" style="padding-bottom:24px;border-bottom:0">
+      <div class="container page-head__inner">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="crumbs__sep">/</span><span aria-current="page">Your Bag</span></nav>
+        <h1>Your <em>Bag</em></h1>
+        <p>Everything you've chosen, kept safely on this device. Sizes and stock are confirmed when you talk to us — this is a demo store.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="padding-top:0" aria-label="Shopping bag">
+      <div class="container">
+        <div class="cart-layout" id="cartLayout">
+          <div class="cart-panel">
+            <div class="cart-panel__head">
+              <h2 id="cartPanelTitle">Items</h2>
+              <button class="text-btn" type="button" id="clearCartBtn" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6.5 7l.8 12h9.4l.8-12M10 11v5M14 11v5"/></svg>
+                Clear bag
+              </button>
+            </div>
+            <div class="cart-panel__body" id="cartPageBody"></div>
+          </div>
+          <aside class="cart-side" id="cartSide" aria-label="Order summary"></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

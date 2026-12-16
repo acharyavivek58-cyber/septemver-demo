@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout (Demo) — SeptemVer</title>
+  <meta name="description" content="SeptemVer checkout interface — a front-end demonstration. No payment is taken and no order is placed.">
+  <meta name="theme-color" content="#100E0B">
+  <link rel="icon" type="image/png" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head" style="padding-bottom:24px;border-bottom:0">
+      <div class="container page-head__inner">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="crumbs__sep">/</span><a href="cart.html">Your Bag</a><span class="crumbs__sep">/</span><span aria-current="page">Checkout</span></nav>
+        <h1>Checkout <em>(Demo)</em></h1>
+        <p>This is a front-end checkout interface for the SeptemVer showcase. Fill it in to see how ordering would feel — then send your bag to us on WhatsApp if you'd like to make a real enquiry.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="padding-top:0" aria-label="Checkout">
+      <div class="container">
+        <div class="note-box" id="checkoutEmptyNote" style="margin-bottom:26px" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>
+          <span><strong>Your bag is empty.</strong> Add a pair before heading to checkout. <a href="shop.html" style="color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px">Explore footwear</a></span>
+        </div>
+
+        <div class="checkout-layout" id="checkoutLayout">
+          <div>
+            <div class="co-steps" aria-hidden="true">
+              <span class="is-active"><i>1</i> Contact</span>
+              <span class="is-active"><i>2</i> Delivery</span>
+              <span class="is-active"><i>3</i> Review</span>
+            </div>
+
+            <form class="co-form" id="checkoutForm" novalidate>
+              <!-- 1. Contact -->
+              <fieldset class="co-block" style="border:1px solid var(--line-dark);margin:0;min-width:0">
+                <legend class="co-block__title" style="padding:0 8px;margin-left:-8px"><span>01</span><h2>Contact</h2></legend>
+                <div class="co-grid">
+                  <div class="field">
+                    <label for="coName">Full name *</label>
+                    <input id="coName" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+                    <span class="field__error">Please enter your name.</span>
+                  </div>
+                  <div class="field">
+                    <label for="coPhone">Phone / WhatsApp *</label>
+                    <input id="coPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" required>
+                    <span class="field__error">Enter a valid phone number (at least 10 digits).</span>
+                  </div>
+                  <div class="field field--full">
+                    <label for="coEmail">Email (optional)</label>
+                    <input id="coEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                    <span class="field__error">Please enter a valid email address.</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- 2. Delivery -->
+              <fieldset class="co-block" style="border:1px solid var(--line-dark);margin:0;min-width:0">
+                <legend class="co-block__title" style="padding:0 8px;margin-left:-8px"><span>02</span><h2>Delivery</h2></legend>
+                <div class="radio-cards" role="radiogroup" aria-label="Delivery method">
+                  <label class="radio-card">
+                    <input type="radio" name="method" value="delivery" checked>
+                    <strong>Delivery within Manipur</strong>
+                    <span>Usually within 48 hours from Imphal. Free above ₹1,000, otherwise from ₹60 by area.</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="method" value="pickup">
+                    <strong>Store pickup</strong>
+                    <span>Kwakeithel Leimakhujam Leikai, Imphal · open daily 9:00 AM – 6:30 PM.</span>
+                  </label>
+                </div>
+                <div id="addressFields">
+                  <div class="co-grid">
+                    <div class="field field--full">
+                      <label for="coAddress">Address *</label>
+                      <input id="coAddress" name="address" type="text" autocomplete="street-address" placeholder="House / street / landmark" required>
+                      <span class="field__error">Please enter your delivery address.</span>
+                    </div>
+                    <div class="field">
+                      <label for="coArea">Area / Locality *</label>
+                      <input id="coArea" name="area" type="text" placeholder="e.g. Kwakeithel, Singjamei, Thangmeiband" required>
+                      <span class="field__error">Please enter your area or locality.</span>
+                    </div>
+                    <div class="field">
+                      <label for="coCity">City / Town *</label>
+                      <input id="coCity" name="city" type="text" autocomplete="address-level2" value="Imphal" required>
+                      <span class="field__error">Please enter your city or town.</span>
+                    </div>
+                    <div class="field">
+                      <label for="coState">State</label>
+                      <select id="coState" name="state">
+                        <option value="Manipur" selected>Manipur</option>
+                        <option value="Other">Other (enquire on WhatsApp)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="coPin">PIN code *</label>
+                      <input id="coPin" name="pincode" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="6-digit PIN" maxlength="6" required>
+                      <span class="field__error">Enter a valid 6-digit PIN code.</span>
+                    </div>
+                    <div class="field field--full">
+                      <label for="coNotes">Order notes (optional)</label>
+                      <textarea id="coNotes" name="notes" rows="3" placeholder="Landmark, preferred delivery time, or a note about sizing"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- 3. Payment (demo) -->
+              <fieldset class="co-block" style="border:1px solid var(--line-dark);margin:0;min-width:0">
+                <legend class="co-block__title" style="padding:0 8px;margin-left:-8px"><span>03</span><h2>Payment</h2></legend>
+                <div class="radio-cards" role="radiogroup" aria-label="Payment preference (demo)">
+                  <label class="radio-card">
+                    <input type="radio" name="payment" value="cod" checked>
+                    <strong>Cash on delivery</strong>
+                    <span>Pay in cash when your pair arrives. Preference only in this demo.</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="payment" value="upi">
+                    <strong>UPI on confirmation</strong>
+                    <span>We'd share a UPI request after confirming your order. Not active in this demo.</span>
+                  </label>
+                </div>
+                <div class="note-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>
+                  <span><strong>No payment is collected here.</strong> This checkout does not connect to a payment gateway, does not send your details anywhere and does not create an order.</span>
+                </div>
+                <button class="btn btn--gold btn--full" type="submit" style="margin-top:24px">
+                  Review Demo Order
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                </button>
+              </fieldset>
+            </form>
+
+            <!-- Honest demo result panel -->
+            <section class="co-demo" id="coDemo" aria-live="polite" aria-labelledby="coDemoTitle">
+              <span class="eyebrow">Demo complete — nothing was ordered</span>
+              <h3 id="coDemoTitle">Your details look good. <em>No order has been placed.</em></h3>
+              <p>SeptemVer's online store isn't live yet, so this showcase can't take payments or submit orders. Your bag is still saved on this device.</p>
+              <p>To make a real enquiry, send your bag summary to the store on WhatsApp or call us during opening hours — we'll confirm stock, sizes and delivery with you personally.</p>
+              <div class="co-demo__ref" id="coDemoRef"></div>
+              <div id="coDemoSummary" class="small" style="color:var(--grey-soft);line-height:1.7"></div>
+              <div class="co-demo__actions">
+                <a class="btn btn--gold" id="coWhatsApp" href="#" target="_blank" rel="noopener">Send Enquiry on WhatsApp</a>
+                <a class="btn btn--outline" href="tel:+919774484093">Call the Store</a>
+              </div>
+            </section>
+          </div>
+
+          <aside class="cart-side" aria-label="Order summary">
+            <div class="summary">
+              <h2>Order Summary</h2>
+              <div class="co-items" id="coItems"></div>
+              <div class="summary__rows" style="border-bottom:0;margin-bottom:10px;padding-bottom:0" id="coTotals"></div>
+              <div class="summary__total"><span>Estimated total</span><strong id="coGrandTotal">₹0</strong></div>
+              <p class="summary__note" style="text-align:left">Prices are as listed by @theseptemver on Instagram. Delivery is estimated: free on orders above ₹1,000 within Manipur, otherwise from ₹60 depending on area. Final delivery is confirmed by the store.</p>
+              <p class="summary__note">Demo checkout — no payment is taken and no order is placed.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Footwear — SeptemVer</title>
+  <meta name="description" content="Shop the SeptemVer footwear collection — penny loafers, brogues, derbies and sneakers, each listed at its Instagram price.">
+  <meta name="theme-color" content="#100E0B">
+  <link rel="icon" type="image/png" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="page-head__bg" aria-hidden="true"><img src="assets/images/opt/story-mark.webp" alt="" loading="lazy"></div>
+      <div class="container page-head__inner">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="crumbs__sep">/</span><span aria-current="page" id="crumbCurrent">Shop</span></nav>
+        <h1 id="shopTitle">The Footwear <em>Collection</em></h1>
+        <p id="shopIntro">Loafers, brogues, derbies and sneakers — each pair is listed at the price published by @theseptemver. Limited stock; confirm availability in store or on WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Product catalogue">
+      <div class="container">
+        <div class="shop-toolbar">
+          <div class="filter-chips" id="filterChips" role="group" aria-label="Filter by category"></div>
+          <div class="shop-tools">
+            <div class="shop-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              <input type="search" id="shopSearch" placeholder="Search the collection…" aria-label="Search products" autocomplete="off">
+            </div>
+            <div class="shop-sort">
+              <label for="shopSort" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sort products</label>
+              <select id="shopSort">
+                <option value="featured">Sort: Featured</option>
+                <option value="newest">Newest first</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-count">
+          <p id="shopCount" role="status" aria-live="polite"></p>
+          <div class="active-filters" id="activeFilters"></div>
+        </div>
+
+        <div class="product-grid" id="shopGrid"></div>
+        <div id="shopEmpty" hidden></div>
+        <div data-real-orders style="margin-top:44px"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="padding-top:0">
+      <div class="container">
+        <div class="note-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>
+          <span><strong>A focused, honest catalogue.</strong> This showcase lists only the products currently verifiable from SeptemVer's public Instagram posts. The full range in store is larger and changes often — visit us in Kwakeithel or message us on WhatsApp for the latest stock. Apparel is coming soon.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
