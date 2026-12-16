@@ -1,5 +1,7 @@
 # SeptemVer — Front-End Showcase
 
+**Live demo:** https://acharyavivek58-cyber.github.io/septemver-demo/
+
 A premium, responsive, multi-page e-commerce front-end for **SeptemVer**, Manipur's footwear-led authentic fashion brand (Imphal, India). Built with plain HTML, CSS and JavaScript — no build step, no frameworks, no external dependencies beyond Google Fonts.
 
 > **Honesty note:** This is an unofficial, student-created demo designed by Bijay — it is not SeptemVer's official website. Product names, prices and photographs come from the brand's public Instagram [@theseptemver](https://www.instagram.com/theseptemver/). No actual purchases or payments are possible here: checkout, newsletter and contact forms are **demos** that never process payments, place orders or send data anywhere. For genuine product enquiries and orders, please visit [@theseptemver on Instagram](https://www.instagram.com/theseptemver/).
